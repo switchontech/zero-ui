@@ -1,0 +1,22 @@
+diff --git a/lib/api.js b/lib/api.js
+index fc0871bac3bd8193ec892c4ad7df6e07225e3e37..9ab3ec99bf75e07e6a974889917c7b457b1ad4f4 100644
+--- a/lib/api.js
++++ b/lib/api.js
+@@ -44,7 +44,7 @@ async function explore(bundlesAndFileTokens, options = {}) {
+ exports.explore = explore;
+ function getBundles(fileTokens) {
+   const filenames = lodash_1.flatMap(fileTokens, (filePath) =>
+-    glob_1.default.hasMagic(filePath) ? expandGlob(filePath) : filePath
++    glob_1.hasMagic(filePath) ? expandGlob(filePath) : filePath
+   );
+   const [mapFilenames, codeFilenames] = lodash_1.partition(filenames, (filename) =>
+     filename.endsWith('.map')
+@@ -59,7 +59,7 @@ function expandGlob(pattern) {
+   if (pattern.endsWith('.js')) {
+     pattern = `${pattern}?(.map)`;
+   }
+-  return glob_1.default.sync(pattern);
++  return glob_1.sync(pattern);
+ }
+ function getBundleName(bundle) {
+   return Buffer.isBuffer(bundle.code) ? 'Buffer' : bundle.code;
